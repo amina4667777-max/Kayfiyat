@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayfiyat Ko'tarish 🌈</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0a1a;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Animatsion gradient fon */
+    .fon {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1a0033, #0a0a1a, #001a33);
+      z-index: 0;
+    }
+
+    .fon::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, #ff006644 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #0066ff44 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #00ff8844 0%, transparent 50%);
+      animation: fonAnim 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes fonAnim {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+      33% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+      66% { transform: scale(0.95) rotate(-3deg); opacity: 0.8; }
+      100% { transform: scale(1.05) rotate(8deg); opacity: 1; }
+    }
+
+    /* Yulduzlar */
+    .yulduzlar {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .yulduz {
+      position: absolute;
+      border-radius: 50%;
+      animation: yulduzYon var(--d) ease-in-out infinite alternate;
+    }
+
+    @keyframes yulduzYon {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Asosiy kontent */
+    .kontent {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 32px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    /* Sarlavha */
+    .sarlavha {
+      font-size: clamp(32px, 8vw, 64px);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bff6b, #6bc5ff, #d16bff);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rangAnim 4s linear infinite;
+      line-height: 1.1;
+    }
+
+    @keyframes rangAnim {
+      0% { background-position: 0%; }
+      100% { background-position: 300%; }
+    }
+
+    .tagsarlavha {
+      font-size: clamp(14px, 3vw, 20px);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Kayfiyat kartalar */
+    .kartalar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .karta {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .karta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--rang);
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 20px;
+    }
+
+    .karta:hover::before, .karta:active::before { opacity: 0.15; }
+    .karta:hover { transform: translateY(-8px) scale(1.03); border-color: var(--rang); box-shadow: 0 12px 40px var(--rang-soya); }
+    .karta:active { transform: scale(0.95); }
+
+    .karta-emoji { font-size: 40px; margin-bottom: 10px; display: block; animation: emojiSakra 2s ease-in-out infinite; animation-delay: var(--delay); }
+
+    @keyframes emojiSakra {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-5deg); }
+      75% { transform: translateY(-4px) rotate(5deg); }
+    }
+
+    .karta-matn { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.8); }
+
+    /* Motivatsion gap */
+    .gap-quti {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gap-quti::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bff6b, #6bc5ff, #d16bff);
+      background-size: 200%;
+      animation: rangAnim 3s linear infinite;
+    }
+
+    .gap-matn {
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.6;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yangi-gap-btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      color: #000;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(255,107,107,0.4);
+    }
+
+    .yangi-gap-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,107,0.6); }
+    .yangi-gap-btn:active { transform: scale(0.95); }
+
+    /* Rang o'yini */
+    .rang-oyini {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .rang-oyini h3 {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .ranglar {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .rang-doira {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 4px 15px var(--soya);
+      border: 3px solid transparent;
+    }
+
+    .rang-doira:hover { transform: scale(1.3); border-color: white; }
+    .rang-doira:active { transform: scale(0.9); }
+
+    /* Konfetti */
+    .konfetti {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Baxt o'lchagich */
+    .baxt {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .baxt h3 {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .baxt-daraja {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .daraja-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .daraja-btn:hover { transform: scale(1.2); border-color: white; }
+    .daraja-btn.tanlandi { background: rgba(255,255,255,0.2); border-color: white; transform: scale(1.15); }
+
+    .baxt-natija {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      min-height: 28px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 24px;
+      color: rgba(255,255,255,0.3);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="fon"></div>
+
+<!-- Yulduzlar -->
+<div class="yulduzlar" id="yulduzlar"></div>
+
+<div class="kontent">
+
+  <div>
+    <div class="sarlavha">✨ Kayfiyating<br>Ko'tarilsin! ✨</div>
+    <p class="tagsarlavha" style="margin-top:12px">Bugun ajoyib kun! Sen yaxshi odamsan 💖</p>
+  </div>
+
+  <!-- Kayfiyat kartalar -->
+  <div class="kartalar">
+    <div class="karta" style="--rang:#ff6b6b;--rang-soya:rgba(255,107,107,0.4)" onclick="konfettiChiqar(this)">
+      <span class="karta-emoji" style="--delay:0s">😊</span>
+      <div class="karta-matn">Baxtliman!</div>
+    </div>
+    <div class="karta" style="--rang:#ffd93d;--rang-soya:rgba(255,217,61,0.4)" onclick="konfettiChiqar(this)">
+      <span class="karta-emoji" style="--delay:0.3s">🌟</span>
+      <div class="karta-matn">Zo'rman!</div>
+    </div>
+    <div class="karta" style="--rang:#6bff6b;--rang-soya:rgba(107,255,107,0.4)" onclick="konfettiChiqar(this)">
+      <span class="karta-emoji" style="--delay:0.6s">💪</span>
+      <div class="karta-matn">Kuchliman!</div>
+    </div>
+    <div class="karta" style="--rang:#6bc5ff;--rang-soya:rgba(107,197,255,0.4)" onclick="konfettiChiqar(this)">
+      <span class="karta-emoji" style="--delay:0.9s">🚀</span>
+      <div class="karta-matn">Boraman!</div>
+    </div>
+    <div class="karta" style="--rang:#d16bff;--rang-soya:rgba(209,107,255,0.4)" onclick="konfettiChiqar(this)">
+      <span class="karta-emoji" style="--delay:1.2s">💖</span>
+      <div class="karta-matn">Sevaman!</div>
+    </div>
+    <div class="karta" style="--rang:#ff9f43;--rang-soya:rgba(255,159,67,0.4)" onclick="konfettiChiqar(this)">
+      <span class="karta-emoji" style="--delay:1.5s">🎯</span>
+      <div class="karta-matn">Uddalayman!</div>
+    </div>
+  </div>
+
+  <!-- Motivatsion gap -->
+  <div class="gap-quti">
+    <div class="gap-matn" id="gap">🌈 Sen bu dunyoda yagona va alohida odamsan!</div>
+    <button class="yangi-gap-btn" onclick="yangiGap()">✨ Yangi gap</button>
+  </div>
+
+  <!-- Baxt o'lchagich -->
+  <div class="baxt">
+    <h3>🎭 Bugungi kayfiyating?</h3>
+    <div class="baxt-daraja">
+      <button class="daraja-btn" onclick="baxtTanla(this,'😢','Yaxshilanadi, sabr qil!')">😢</button>
+      <button class="daraja-btn" onclick="baxtTanla(this,'😕','Yaxshi bo\'ladi, ishon!')">😕</button>
+      <button class="daraja-btn" onclick="baxtTanla(this,'😐','Oddiy kun — bu ham yaxshi!')">😐</button>
+      <button class="daraja-btn" onclick="baxtTanla(this,'😊','Zo\'r! Davom et!')">😊</button>
+      <button class="daraja-btn" onclick="baxtTanla(this,'🤩','AJOYIB! Sen porlab turibsan!')">🤩</button>
+    </div>
+    <div class="baxt-natija" id="baxt-natija"></div>
+  </div>
+
+  <!-- Rang o'yini -->
+  <div class="rang-oyini">
+    <h3>🎨 Sevimli rangingni bos!</h3>
+    <div class="ranglar">
+      <div class="rang-doira" style="background:#ff6b6b;--soya:rgba(255,107,107,0.5)" onclick="rangBos(this,'#ff6b6b','Qizil — kuchli va jasur!')"></div>
+      <div class="rang-doira" style="background:#ff9f43;--soya:rgba(255,159,67,0.5)" onclick="rangBos(this,'#ff9f43','To\'q sariq — issiq yurakli!')"></div>
+      <div class="rang-doira" style="background:#ffd93d;--soya:rgba(255,217,61,0.5)" onclick="rangBos(this,'#ffd93d','Sariq — quyosh kabi!')"></div>
+      <div class="rang-doira" style="background:#6bff6b;--soya:rgba(107,255,107,0.5)" onclick="rangBos(this,'#6bff6b','Yashil — umid va hayot!')"></div>
+      <div class="rang-doira" style="background:#6bc5ff;--soya:rgba(107,197,255,0.5)" onclick="rangBos(this,'#6bc5ff','Ko\'k — ozod va erkin!')"></div>
+      <div class="rang-doira" style="background:#d16bff;--soya:rgba(209,107,255,0.5)" onclick="rangBos(this,'#d16bff','Binafsha — ijodkor!')"></div>
+      <div class="rang-doira" style="background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bff6b,#6bc5ff,#d16bff);--soya:rgba(255,255,255,0.3)" onclick="rangBos(this,'rainbow','Kamalak — sen hammadan ajoyibsan!')"></div>
+    </div>
+    <div id="rang-natija" style="margin-top:16px;font-size:15px;font-weight:700;color:#fff;min-height:24px;"></div>
+  </div>
+
+</div>
+
+<footer>💖 Har kuni ajoyib kun bo'lsin! 💖</footer>
+
+<!-- Konfetti canvas -->
+<canvas class="konfetti" id="konfetti"></canvas>
+
+<script>
+// Yulduzlar
+const yulduzlarDiv = document.getElementById('yulduzlar');
+for (let i = 0; i < 80; i++) {
+  const y = document.createElement('div');
+  y.className = 'yulduz';
+  const size = Math.random() * 3 + 1;
+  const ranglar = ['#ff6b6b','#ffd93d','#6bff6b','#6bc5ff','#d16bff','#fff'];
+  y.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    background:${ranglar[Math.floor(Math.random()*ranglar.length)]};
+    --d:${Math.random()*3+1}s;
+    animation-delay:${Math.random()*3}s;
+  `;
+  yulduzlarDiv.appendChild(y);
+}
+
+// Motivatsion gaplar
+const gaplar = [
+  "🌈 Sen bu dunyoda yagona va alohida odamsan!",
+  "💪 Har bir qiyinchilik seni kuchliroq qiladi!",
+  "⭐ Bugun sen uchun ajoyib narsa bo'ladi!",
+  "🚀 Chegaralaring faqat xayolingda — uch!",
+  "💖 Sen sevilishga loyiqsan, doim!",
+  "🌟 Kichik qadamlar ham katta yo'llarga olib boradi!",
+  "🦋 Har tong yangi imkoniyat — qo'ldan chiqarma!",
+  "🎯 Sen orzu qilgan hamma narsa mumkin!",
+  "🌸 Bugun o'zingni yaxshi ko'r — sen buni haqsen!",
+  "🔥 Ichingdagi olov hech qachon o'chmasin!",
+  "🌊 To'lqinlar kabi — qolib ketma, oldinga sur!",
+  "✨ Sen o'zing bilmagan ajoyib iqtidorlarga egasan!",
+  "🎵 Hayot bir qo'shiq — uni go'zal kuy qil!",
+  "🦁 Qalbingda sher — yo'lingda to'siq yo'q!",
+  "🌺 Tabassumingni saqla — u dunyoni chiroyli qiladi!",
+];
+
+let oxirgiGap = 0;
+function yangiGap() {
+  let yangi;
+  do { yangi = Math.floor(Math.random() * gaplar.length); } while (yangi === oxirgiGap);
+  oxirgiGap = yangi;
+  const el = document.getElementById('gap');
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    el.textContent = gaplar[yangi];
+    el.style.transition = 'all 0.4s ease';
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  }, 200);
+}
+
+// Baxt tanlash
+function baxtTanla(btn, emoji, matn) {
+  document.querySelectorAll('.daraja-btn').forEach(b => b.classList.remove('tanlandi'));
+  btn.classList.add('tanlandi');
+  const el = document.getElementById('baxt-natija');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = emoji + ' ' + matn;
+    el.style.transition = 'opacity 0.3s';
+    el.style.opacity = '1';
+  }, 150);
+  if (emoji === '🤩') konfettiChiqar(btn);
+}
+
+// Rang bosish
+function rangBos(el, rang, matn) {
+  document.getElementById('rang-natija').textContent = matn;
+  if (rang === 'rainbow') konfettiChiqar(el);
+}
+
+// Konfetti
+const konfettiCanvas = document.getElementById('konfetti');
+const kctx = konfettiCanvas.getContext('2d');
+konfettiCanvas.width = window.innerWidth;
+konfettiCanvas.height = window.innerHeight;
+
+let zarralar = [];
+let konfettiAnim;
+
+function konfettiChiqar(el) {
+  const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : {left: window.innerWidth/2, top: window.innerHeight/2};
+  const cx = rect.left + (rect.width||0)/2;
+  const cy = rect.top + (rect.height||0)/2;
+  const ranglar = ['#ff6b6b','#ffd93d','#6bff6b','#6bc5ff','#d16bff','#ff9f43','#fff'];
+  for (let i = 0; i < 60; i++) {
+    zarralar.push({
+      x: cx, y: cy,
+      vx: (Math.random()-0.5)*12,
+      vy: (Math.random()-1)*14,
+      r: Math.random()*6+2,
+      rang: ranglar[Math.floor(Math.random()*ranglar.length)],
+      life: 1,
+      rot: Math.random()*360,
+      rotV: (Math.random()-0.5)*10,
+    });
+  }
+  cancelAnimationFrame(konfettiAnim);
+  animKonfetti();
+}
+
+function animKonfetti() {
+  kctx.clearRect(0,0,konfettiCanvas.width,konfettiCanvas.height);
+  zarralar.forEach(z => {
+    z.x += z.vx; z.y += z.vy;
+    z.vy += 0.35; z.vx *= 0.99;
+    z.life -= 0.018; z.rot += z.rotV;
+    kctx.save();
+    kctx.globalAlpha = Math.max(0, z.life);
+    kctx.translate(z.x, z.y);
+    kctx.rotate(z.rot * Math.PI/180);
+    kctx.fillStyle = z.rang;
+    kctx.fillRect(-z.r, -z.r/2, z.r*2, z.r);
+    kctx.restore();
+  });
+  zarralar = zarralar.filter(z => z.life > 0);
+  if (zarralar.length > 0) konfettiAnim = requestAnimationFrame(animKonfetti);
+  else kctx.clearRect(0,0,konfettiCanvas.width,konfettiCanvas.height);
+}
+
+window.addEventListener('resize', () => {
+  konfettiCanvas.width = window.innerWidth;
+  konfettiCanvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
